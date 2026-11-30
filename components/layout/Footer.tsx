@@ -10,7 +10,6 @@ import {
   FaArrowRight,
   FaArrowUp,
   FaSlidersH,
-  FaCookieBite,
 } from "react-icons/fa";
 
 const phoneNumber = "923248548680";
@@ -37,7 +36,7 @@ const products = [
   { label: "Sportswear & Tracksuits", href: "/products/tracksuits" },
   { label: "Joggers & Sweatpants", href: "/products/joggers" },
   { label: "Leather Jackets", href: "/products/leather-jackets" },
-  { label: "Custom Apparel", href: "/products/custom-apparel-development" },
+  { label: "Custom Apparel", href: "/services/custom-apparel-development" },
   { label: "Size Guide", href: "/resources/size-guide" },
 ];
 

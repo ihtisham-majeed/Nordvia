@@ -69,7 +69,7 @@ const products = [
   },
   {
     name: "Custom Apparel",
-    href: "/products#custom-apparel",
+    href: "/services/custom-apparel-development",
     description: "Develop apparel around your requirements",
   },
 ];

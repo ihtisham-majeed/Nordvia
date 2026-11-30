@@ -27,7 +27,7 @@ export const seoKeywords = {
     ],
     intent: "commercial",
   },
-  "/products": {
+  "/services": {
     primary: "custom apparel manufacturer",
     secondary: [
       "custom clothing manufacturing",
