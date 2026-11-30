@@ -225,7 +225,7 @@ export default function ContactPage() {
 
           <div className="grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
             <h1 className="contact-reveal max-w-5xl text-5xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-7xl lg:text-[100px]">
-              Let's start a
+              Let&apos;s start a
               <br />
               <span className="text-neutral-400">
                 conversation.
@@ -234,7 +234,7 @@ export default function ContactPage() {
 
             <p className="contact-reveal max-w-md text-sm leading-7 text-neutral-400 sm:text-base lg:pb-3">
               Looking for an apparel manufacturing partner? Have
-              a collection to develop or a sourcing inquiry? We'd
+              a collection to develop or a sourcing inquiry? We&apos;d
               be glad to hear about your project.
             </p>
           </div>
@@ -252,7 +252,7 @@ export default function ContactPage() {
             </p>
 
             <h2 className="mb-5 text-3xl font-medium tracking-tight sm:text-4xl">
-              We're here to
+              We&apos;re here to
               <br />
               discuss your ideas.
             </h2>
