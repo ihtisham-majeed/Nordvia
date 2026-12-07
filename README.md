@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nordvia Exports Website
 
-## Getting Started
+Source code for **[Nordvia Exports](https://www.nordviaexports.store/)**, an [apparel manufacturer in Pakistan](https://www.nordviaexports.store/) serving B2B brands. Nordvia Exports coordinates custom and private-label clothing production through manufacturing partners in Sialkot.
 
-First, run the development server:
+**Live site:** https://www.nordviaexports.store/
+
+## About the business
+
+- Custom designs, fabrics, colors, fits and sizing
+- Private labeling: neck labels, woven labels, hangtags and packaging
+- Embroidery and printing
+- Minimum order quantity: 25 pieces
+- International shipping coordination
+
+### Products
+
+- [Hoodies and sweatshirts](https://www.nordviaexports.store/products/hoodies)
+- [Tracksuits and sportswear](https://www.nordviaexports.store/products/tracksuits)
+- [Jackets and outerwear](https://www.nordviaexports.store/products/jackets)
+- [Coats and overcoats](https://www.nordviaexports.store/products/coats)
+- [Joggers and sweatpants](https://www.nordviaexports.store/products/joggers)
+- [Leather jackets](https://www.nordviaexports.store/products/leather-jackets)
+
+### Services and guides
+
+- [Private label manufacturing](https://www.nordviaexports.store/services/private-label)
+- [OEM and ODM](https://www.nordviaexports.store/services/oem-odm)
+- [Product development and sampling](https://www.nordviaexports.store/services/product-development-sampling)
+- [Fabric guide](https://www.nordviaexports.store/resources/fabric-guide)
+- [Size guide](https://www.nordviaexports.store/resources/size-guide)
+- [Manufacturing process](https://www.nordviaexports.store/resources/manufacturing-process)
+
+## Tech stack
+
+- [Next.js 16](https://nextjs.org/) and React 19
+- TypeScript
+- Tailwind CSS 4
+- GSAP, Motion and Lenis for animation and scrolling
+- Three.js with React Three Fiber
+- MDX content (`next-mdx-remote`, `gray-matter`, `remark-gfm`)
+- Vercel Analytics
+
+## Getting started
+
+Requires Node.js 20.9 or later.
 
 ```bash
+git clone https://github.com/ihtisham-majeed/Nordvia.git
+cd Nordvia
+npm install
+cp .env.example .env.local   # then fill in your values
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+| `npm run check:links` | Run the link checker |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/                     Routes and pages
+components/              UI components
+config/                  Configuration
+content/resources/blog/  Blog content
+lib/                     Shared utilities
+public/                  Images and static files
+scripts/                 Maintenance scripts
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contact
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Website: [nordviaexports.store](https://www.nordviaexports.store/)
+- Quote requests: [Request a quote](https://www.nordviaexports.store/request-a-quote)
+- Email: nordvia.exports@gmail.com
+- WhatsApp: [+92 324 8548680](https://wa.me/923248548680)
+- Social: [Instagram](https://instagram.com/nordvia.exports) · [Facebook](https://facebook.com/nordviaexports) · [LinkedIn](https://www.linkedin.com/company/nordviaexports)
