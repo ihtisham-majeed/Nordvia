@@ -9,6 +9,7 @@ const allowedProducts = [
   "tracksuits",
   "joggers",
   "jackets",
+  "leather-jackets",
   "coats",
   "other",
 ];
@@ -19,6 +20,7 @@ const productNames: Record<string, string> = {
   tracksuits: "Sportswear & Tracksuits",
   joggers: "Joggers & Sweatpants",
   jackets: "Jackets",
+  "leather-jackets": "Leather Jackets",
   coats: "Coats & Outerwear",
   other: "Other Apparel",
 };
@@ -187,6 +189,7 @@ export async function POST(request: NextRequest) {
         "fullName",
         "company",
         "email",
+        "phone",
         "country",
         "product",
         "quantity",
@@ -244,6 +247,7 @@ export async function POST(request: NextRequest) {
     const fullName = getPlainText(fields.fullName);
     const company = getPlainText(fields.company);
     const email = getPlainText(fields.email);
+    const phone = getPlainText(fields.phone);
     const country = getPlainText(fields.country);
     const product = getPlainText(fields.product);
     const quantity = getPlainText(fields.quantity);
@@ -271,6 +275,7 @@ export async function POST(request: NextRequest) {
     if (
       !fullName ||
       !email ||
+      (fields.phoneRequired === true && !phone) ||
       !country ||
       !product ||
       !quantity ||
@@ -289,6 +294,7 @@ export async function POST(request: NextRequest) {
       fullName.length > 100 ||
       company.length > 150 ||
       email.length > 254 ||
+      phone.length > 50 ||
       country.length > 100 ||
       quantity.length > 100 ||
       customization.length > 1000 ||
@@ -503,6 +509,7 @@ export async function POST(request: NextRequest) {
           <p><strong>Name:</strong> ${safe(fullName)}</p>
           <p><strong>Company:</strong> ${safe(company)}</p>
           <p><strong>Email:</strong> ${safe(email)}</p>
+          <p><strong>WhatsApp / Phone:</strong> ${safe(phone)}</p>
           <p><strong>Destination:</strong> ${safe(country)}</p>
 
           <hr style="border:none;border-top:1px solid #eee;margin:25px 0;" />

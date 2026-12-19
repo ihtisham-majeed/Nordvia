@@ -13,6 +13,18 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
 
+  // Redirect non-www to www (permanent) so Google sees one canonical host
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "nordviaexports.store" }],
+        destination: "https://www.nordviaexports.store/:path*",
+        permanent: true,
+      },
+    ];
+  },
+
   async headers() {
     return [
       {

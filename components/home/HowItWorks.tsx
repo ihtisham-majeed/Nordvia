@@ -2,6 +2,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -26,6 +27,8 @@ const steps = [
     label: "INITIAL INQUIRY",
     description:
       "Share your ideas, designs or references. Tell us what you want to create and the requirements for your collection.",
+    image: "/products/Individual/hoodies/Heavyweight_Hoodie.webp",
+    imageAlt: "Heavyweight hoodie product concept",
     icon: FaFileAlt,
     details: "Tell us about your project",
   },
@@ -35,6 +38,8 @@ const steps = [
     label: "DESIGN & DETAILS",
     description:
       "Explore fabrics, colors, fits, sizing, branding and finishing options to shape your apparel requirements.",
+    image: "/capabilities/fabric-selection.webp",
+    imageAlt: "Fabric options for custom apparel development",
     icon: FaSlidersH,
     details: "Define your specifications",
   },
@@ -44,6 +49,8 @@ const steps = [
     label: "REVIEW & CONFIRM",
     description:
       "Where sampling is available, review the sample and confirm the agreed specifications before bulk production.",
+    image: "/quality/order-verification.webp",
+    imageAlt: "Garment specifications being checked before production",
     icon: FaClipboardCheck,
     details: "Approve the agreed details",
   },
@@ -53,6 +60,8 @@ const steps = [
     label: "ORDER EXECUTION",
     description:
       "Move forward with production according to the confirmed specifications, quantities and agreed schedule.",
+    image: "/capabilities/custom-development.webp",
+    imageAlt: "Custom apparel development",
     icon: FaIndustry,
     details: "Bring your collection to life",
   },
@@ -62,6 +71,8 @@ const steps = [
     label: "FINAL PREPARATION",
     description:
       "Coordinate final checks, packaging and shipping arrangements to prepare your order for dispatch.",
+    image: "/quality/packaging-dispatch.webp",
+    imageAlt: "Finished apparel prepared for packaging and dispatch",
     icon: FaShippingFast,
     details: "Prepare your order for delivery",
   },
@@ -77,10 +88,10 @@ export default function HowItWorks() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         section.querySelectorAll(".hiw-reveal"),
-        { y: 35, autoAlpha: 0 },
+        { y: 35,  },
         {
           y: 0,
-          autoAlpha: 1,
+
           duration: 0.9,
           stagger: 0.12,
           ease: "power3.out",
@@ -94,10 +105,10 @@ export default function HowItWorks() {
 
       gsap.fromTo(
         section.querySelectorAll(".hiw-card"),
-        { y: 45, autoAlpha: 0 },
+        { y: 45,  },
         {
           y: 0,
-          autoAlpha: 1,
+
           duration: 0.8,
           stagger: 0.12,
           ease: "power3.out",
@@ -194,8 +205,16 @@ export default function HowItWorks() {
                   xl:p-7
                 "
               >
+                <Image
+                  src={step.image}
+                  alt={step.imageAlt}
+                  fill
+                  sizes="(max-width: 1023px) 100vw, 20vw"
+                  className="object-cover opacity-35 transition-opacity duration-500 group-hover:opacity-50"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/80 to-[#080808]/20" />
                 {/* Card top */}
-                <div className="flex items-start justify-between">
+                <div className="relative flex items-start justify-between">
                   <span className="text-xs font-medium tracking-[0.16em] text-white/60">
                     / {step.number}
                   </span>
@@ -204,7 +223,7 @@ export default function HowItWorks() {
                 </div>
 
                 {/* Large number */}
-                <div className="mt-9 overflow-hidden">
+                <div className="relative mt-9 overflow-hidden">
                   <span className="
                     block text-[64px] font-semibold leading-none
                     tracking-[-0.08em] text-white/40
@@ -217,7 +236,7 @@ export default function HowItWorks() {
                 </div>
 
                 {/* Card content */}
-                <div className="mt-auto pt-8">
+                <div className="relative mt-auto pt-8">
                   <p className="mb-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-white/60">
                     {step.label}
                   </p>
@@ -232,7 +251,7 @@ export default function HowItWorks() {
                 </div>
 
                 {/* Bottom detail */}
-                <div className="mt-7 flex items-center justify-between border-t border-white/10 pt-5">
+                <div className="relative mt-7 flex items-center justify-between border-t border-white/10 pt-5">
                   <span className="text-[9px] uppercase tracking-[0.12em] text-white/60">
                     {step.details}
                   </span>

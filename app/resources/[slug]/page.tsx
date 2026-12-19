@@ -9,7 +9,6 @@ import {
 import { buildMetadata } from "@/lib/seo";
 import { seoKeywords } from "@/config/seo-keywords";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
-import JsonLd from "@/components/seo/JsonLd";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 
 type PageProps = {
@@ -74,22 +73,6 @@ export default async function ResourceRoute({ params }: PageProps) {
         description={resource.description}
         path={`/resources/${resource.slug}`}
       />
-      {resource.type === "faq" && resource.faqs && (
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: resource.faqs.map((faq) => ({
-              "@type": "Question",
-              name: faq.question,
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: faq.answer,
-              },
-            })),
-          }}
-        />
-      )}
       <ResourceDetailPage resource={resource} />
     </>
   );

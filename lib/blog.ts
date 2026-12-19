@@ -57,6 +57,19 @@ function normalizeDate(value: unknown): string {
   return "";
 }
 
+function existingImagePath(value: unknown): string | undefined {
+  if (typeof value !== "string" || !value.trim()) return undefined;
+
+  const imagePath = value.trim();
+  if (/^https?:\/\//i.test(imagePath)) return imagePath;
+  if (!imagePath.startsWith("/") || imagePath.startsWith("//")) {
+    return undefined;
+  }
+
+  const publicPath = path.join(process.cwd(), "public", imagePath.slice(1));
+  return fs.existsSync(publicPath) ? imagePath : undefined;
+}
+
 function parseBlogPost(filename: string): BlogPost | null {
   try {
     const fullPath = path.join(BLOG_DIRECTORY, filename);
@@ -128,32 +141,21 @@ function parseBlogPost(filename: string): BlogPost | null {
 
       content,
 
-      coverImage:
-        typeof data.coverImage === "string"
-          ? data.coverImage
-          : typeof data.cover === "string"
-            ? data.cover
-            : undefined,
+      coverImage: existingImagePath(data.coverImage ?? data.cover),
 
       coverImageAlt:
         typeof data.coverImageAlt === "string"
           ? data.coverImageAlt
           : undefined,
 
-      bannerImage:
-        typeof data.bannerImage === "string"
-          ? data.bannerImage
-          : typeof data.banner === "string"
-            ? data.banner
-            : undefined,
+      bannerImage: existingImagePath(data.bannerImage ?? data.banner),
 
       bannerImageAlt:
         typeof data.bannerImageAlt === "string"
           ? data.bannerImageAlt
           : undefined,
 
-      ogImage:
-        typeof data.ogImage === "string" ? data.ogImage : undefined,
+      ogImage: existingImagePath(data.ogImage),
 
       featured:
         typeof data.featured === "boolean"

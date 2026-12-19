@@ -38,7 +38,7 @@ export const seoKeywords = {
     intent: "commercial",
   },
   "/products/hoodies": {
-    primary: "hoodie manufacturer in Pakistan",
+    primary: "Hoodie Manufacturer & Exporter in Pakistan | MOQ 25",
     secondary: [
       "custom hoodie manufacturer",
       "private label hoodies",

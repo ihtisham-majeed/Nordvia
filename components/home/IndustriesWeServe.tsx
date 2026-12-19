@@ -62,7 +62,7 @@ export default function IndustriesWeServe() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".industry-intro",
-        { y: 35, opacity: 0 },
+        { y: 35,  },
         {
           y: 0,
           opacity: 1,
@@ -79,7 +79,7 @@ export default function IndustriesWeServe() {
 
       gsap.fromTo(
         ".industry-card",
-        { y: 50, opacity: 0 },
+        { y: 50,  },
         {
           y: 0,
           opacity: 1,
@@ -96,7 +96,7 @@ export default function IndustriesWeServe() {
 
       gsap.fromTo(
         ".industry-footer",
-        { y: 25, opacity: 0 },
+        { y: 25,  },
         {
           y: 0,
           opacity: 1,
@@ -295,7 +295,7 @@ export default function IndustriesWeServe() {
             </p>
 
             <p className="mt-1 text-xs leading-6 text-[#171717]/60 sm:text-sm">
-              Let's discuss your product ideas and manufacturing requirements.
+              Let&apos;s discuss your product ideas and manufacturing requirements.
             </p>
           </div>
 

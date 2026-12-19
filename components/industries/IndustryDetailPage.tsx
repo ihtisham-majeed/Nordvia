@@ -86,6 +86,9 @@ export default function IndustryDetailPage({ industry }: Props) {
 
           <p className="self-end text-sm leading-8 text-black/65 sm:text-base sm:leading-9 lg:text-lg">
             {industry.introduction}
+            {industry.slug === "streetwear-brands" && (
+              <> Explore our <Link href="/products/hoodies" className="underline underline-offset-4">hoodie manufacturer in Pakistan</Link> page for hoodie styles and specifications.</>
+            )}
           </p>
         </div>
       </section>

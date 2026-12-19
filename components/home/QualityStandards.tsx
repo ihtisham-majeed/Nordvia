@@ -93,10 +93,10 @@ export default function QualityStandards() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         section.querySelectorAll(".quality-intro"),
-        { y: 35, autoAlpha: 0 },
+        { y: 35,  },
         {
           y: 0,
-          autoAlpha: 1,
+
           duration: 0.9,
           stagger: 0.12,
           ease: "power3.out",
@@ -110,10 +110,10 @@ export default function QualityStandards() {
 
       gsap.fromTo(
         section.querySelectorAll(".quality-card"),
-        { y: 45, autoAlpha: 0 },
+        { y: 45,  },
         {
           y: 0,
-          autoAlpha: 1,
+
           duration: 0.8,
           stagger: 0.13,
           ease: "power3.out",
@@ -128,10 +128,10 @@ export default function QualityStandards() {
 
       gsap.fromTo(
         section.querySelectorAll(".quality-bottom"),
-        { y: 25, autoAlpha: 0 },
+        { y: 25,  },
         {
           y: 0,
-          autoAlpha: 1,
+
           duration: 0.8,
           ease: "power3.out",
           immediateRender: false,
@@ -298,7 +298,7 @@ export default function QualityStandards() {
             </p>
 
             <h3 className="mt-3 text-[23px] font-semibold tracking-[-0.045em] text-[#111111] sm:text-[29px]">
-              Let's Discuss Your Standards.
+              Let&apos;s Discuss Your Standards.
             </h3>
           </div>
 

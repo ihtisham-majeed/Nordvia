@@ -114,6 +114,9 @@ export default function ManufacturingPage() {
               coordination clear, practical and straightforward for
               international customers.
             </p>
+            <p className="mt-5 text-[14px] leading-8 text-black/70 sm:text-[15px]">
+              For product-specific details, see our <Link href="/products/hoodies" className="underline underline-offset-4">custom hoodie manufacturing</Link> page.
+            </p>
           </div>
         </div>
       </section>

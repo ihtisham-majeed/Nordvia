@@ -3,6 +3,7 @@ import "./globals.css";
 
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import localFont from "next/font/local";
 
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -12,8 +13,21 @@ import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import CookieConsent from "@/components/cookies/CookieConsent";
 import JsonLd from "@/components/seo/JsonLd";
 import { absoluteUrl, SITE_URL } from "@/lib/site";
+import InquiryPopupLoader from "@/components/inquiry/InquiryPopupLoader";
 
 const homeOgImage = "/og/home-og.webp";
+
+const geistSans = localFont({
+  src: "../node_modules/next/dist/next-devtools/server/font/geist-latin.woff2",
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+
+const geistMono = localFont({
+  src: "../node_modules/next/dist/next-devtools/server/font/geist-mono-latin.woff2",
+  variable: "--font-geist-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -115,7 +129,7 @@ export default function RootLayout({
         />
       </head>
 
-      <body className="flex min-h-screen flex-col bg-black text-white antialiased">
+      <body className={`${geistSans.variable} ${geistMono.variable} flex min-h-screen flex-col bg-black text-white antialiased`}>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-10000 focus:bg-white focus:px-4 focus:py-3 focus:text-black"
@@ -172,6 +186,7 @@ export default function RootLayout({
 
         {/* Privacy and tracking consent */}
         <CookieConsent />
+        <InquiryPopupLoader />
       </body>
     </html>
   );

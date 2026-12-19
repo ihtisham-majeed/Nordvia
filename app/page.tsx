@@ -7,6 +7,7 @@ import dynamic from "next/dynamic";
 import Hero from "@/components/home/Hero";
 import { Analytics } from "@vercel/analytics/next";
 import { buildMetadata } from "@/lib/seo";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 const Products = dynamic(() => import("@/components/home/Products"));
 const WhyUs = dynamic(() => import("@/components/home/WhyUs"));
@@ -42,6 +43,7 @@ export default function Home() {
   return (
 
     <>
+      <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }]} />
       <Analytics />
 
       <Hero />

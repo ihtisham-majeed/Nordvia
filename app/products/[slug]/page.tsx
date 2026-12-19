@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProductDetailPage from "@/components/products/ProductDetailPage";
@@ -39,8 +38,16 @@ export async function generateMetadata({
   const primary = seoKeywords[path as keyof typeof seoKeywords]?.primary;
 
   return buildMetadata({
-    title: primary ?? `Custom ${product.name} Manufacturer`,
-    description: `${product.description} Discuss custom development and private-label options with Nordvia Exports for your next B2B apparel project.`,
+    // The full target keyword lives in config; shorten the rendered title to
+    // keep the brand template suffix within the usual ~60 character range.
+    title:
+      slug === "hoodies"
+        ? "Hoodie Manufacturer in Pakistan | MOQ 25"
+        : primary ?? `Custom ${product.name} Manufacturer`,
+    // Uses the product's own meta description when set (hoodies), else the default.
+    description:
+      product.metaDescription ??
+      `${product.description} Discuss custom development and private-label options with Nordvia Exports for your next B2B apparel project.`,
     path,
     image: product.image,
   });

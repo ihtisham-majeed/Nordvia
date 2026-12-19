@@ -70,7 +70,7 @@ export default function Products() {
     const ctx = gsap.context(() => {
       gsap.from(".products-heading", {
         y: 35,
-        opacity: 0,
+
         duration: 0.9,
         ease: "power3.out",
         scrollTrigger: {
@@ -82,7 +82,7 @@ export default function Products() {
 
       gsap.from(".product-card", {
         y: 55,
-        opacity: 0,
+
         duration: 0.85,
         stagger: 0.14,
         ease: "power3.out",
@@ -206,7 +206,9 @@ export default function Products() {
                   <div className="mb-3 h-px w-8 bg-white/70 transition-all duration-500 group-hover:w-14" />
 
                   <h3 className="text-2xl font-semibold leading-tight tracking-[-0.035em] text-white sm:text-[26px]">
-                    {product.name}
+                    {product.slug === "hoodies" ? (
+                      <Link href="/products/hoodies">Hoodie manufacturer in Pakistan</Link>
+                    ) : product.name}
                   </h3>
 
                   <p className="mt-1 text-sm text-white/70">

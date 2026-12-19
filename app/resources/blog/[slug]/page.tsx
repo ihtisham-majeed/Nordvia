@@ -8,6 +8,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { getAllPosts, getPostBySlug, type BlogPost } from "@/lib/blog";
 import { buildMetadata } from "@/lib/seo"; // adjust path if your helper lives elsewhere
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 const SITE_URL = "https://www.nordviaexports.store";
 
@@ -225,15 +226,8 @@ export default async function BlogArticlePage({ params }: Props) {
     description: post.description,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt || post.publishedAt,
-    author: {
-      "@type": "Organization",
-      name: post.author || "NORDVIA EXPORTS",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "NORDVIA EXPORTS",
-      url: SITE_URL,
-    },
+    author: { "@id": `${SITE_URL}#organization` },
+    publisher: { "@id": `${SITE_URL}#organization` },
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": articleUrl,
@@ -241,37 +235,16 @@ export default async function BlogArticlePage({ params }: Props) {
     ...(articleImage ? { image: articleImage } : {}),
   };
 
-  const faqJsonLd =
-    faqs.length > 0
-      ? {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqs.map((faq) => ({
-            "@type": "Question",
-            name: faq.question,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: faq.answer,
-            },
-          })),
-        }
-      : null;
-
   const serialize = (data: unknown) =>
     JSON.stringify(data).replace(/</g, "\\u003c");
 
   return (
     <main className="min-h-screen bg-[#f5f5f3] text-[#111]">
+      <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Resources", path: "/resources" }, { name: "Blog", path: "/resources/blog" }, { name: post.title, path: `/resources/blog/${post.slug}` }]} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serialize(jsonLd) }}
       />
-      {faqJsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serialize(faqJsonLd) }}
-        />
-      )}
 
       {/* Article Hero */}
       {/* The banner artwork contains its own headline text, so it is shown as a

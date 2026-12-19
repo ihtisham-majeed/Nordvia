@@ -330,7 +330,9 @@ export default function ProductsPage() {
                   </p>
 
                   <h3 className="mt-2 text-[clamp(1.15rem,1.6vw,1.4rem)] font-semibold uppercase leading-tight tracking-[-0.04em]">
-                    {product.name}
+                    {product.slug === "hoodies" ? (
+                      <Link href="/products/hoodies">Hoodie manufacturer in Pakistan</Link>
+                    ) : product.name}
                   </h3>
 
                   <p className="mt-2 text-[12px] leading-6 text-white/60 sm:text-[13px]">

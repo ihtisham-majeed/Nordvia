@@ -1,4 +1,3 @@
-
 export type ProductInfo = {
   slug: string;
   number: string;
@@ -13,6 +12,14 @@ export type ProductInfo = {
   features: string[];
   customization: string[];
   considerations: string[];
+
+  // Optional SEO content. Each block on the page renders only if present.
+  metaDescription?: string;
+  seoH1?: string;
+  moq?: string;
+  specs?: { label: string; value: string }[];
+  process?: { title: string; text: string }[];
+  faqs?: { q: string; a: string }[];
 };
 
 export const products: ProductInfo[] = [
@@ -48,6 +55,100 @@ export const products: ProductInfo[] = [
       "Size chart and fit measurements",
       "Artwork placement and branding details",
       "Required quantity and color breakdown",
+    ],
+
+    // ---- SEO content (only facts already stated on your site / by you) ----
+    metaDescription:
+      "Custom hoodie manufacturer in Pakistan. Low MOQ from 25 pieces, 300-550 GSM fleece, private label and embroidery. Request a quote.",
+    seoH1: "Custom Hoodie Manufacturer & Exporter in Pakistan",
+    moq: "Low MOQ from 25 pieces",
+    specs: [
+      {
+        label: "Minimum order quantity",
+        value: "From 25 pieces. Final quantities are confirmed per project.",
+      },
+      {
+        label: "Fabric weight (GSM)",
+        value:
+          "300 to 550 GSM fleece options, from midweight to heavyweight. Final fabric composition and weight are confirmed per project.",
+      },
+      {
+        label: "Styles",
+        value:
+          "Pullover hoodies, zip-up hoodies, crewneck sweatshirts, cropped and oversized fits.",
+      },
+      {
+        label: "Customization",
+        value:
+          "Custom colors, fabric selection, embroidery, printed artwork, woven and neck labels, drawstrings and trims.",
+      },
+      {
+        label: "Private label",
+        value: "Private-label branding and packaging available.",
+      },
+      {
+        label: "Sizing",
+        value:
+          "Made to your size chart, target market or approved technical pack.",
+      },
+      {
+        label: "Quote response",
+        value: "We aim to reply to quote requests within 1 working day.",
+      },
+      // ADD when you have confirmed figures:
+      // { label: "Sampling time", value: "…" },
+      // { label: "Bulk lead time", value: "…" },
+      // { label: "Payment terms", value: "…" },
+      // { label: "Shipping terms", value: "…" },
+      // { label: "Export markets", value: "…" },
+    ],
+    process: [
+      {
+        title: "Share your brief",
+        text: "Send your design, tech pack or reference images with target quantities and colors.",
+      },
+      {
+        title: "Get a quote",
+        text: "We review your requirements and reply with options and pricing.",
+      },
+      {
+        title: "Sampling",
+        text: "Fabric, fit and branding are confirmed through a sample before bulk production.",
+      },
+      {
+        title: "Production",
+        text: "Bulk production with our manufacturing partners to the approved sample.",
+      },
+      {
+        title: "Delivery",
+        text: "Packing, labelling and shipment arranged for your market.",
+      },
+    ],
+    faqs: [
+      {
+        q: "What is your minimum order quantity for custom hoodies?",
+        a: "Our minimum order quantity starts from 25 pieces. Final quantities and color breakdowns are confirmed for each project.",
+      },
+      {
+        q: "What GSM (fabric weight) options do you offer for hoodies?",
+        a: "We can work with fabric weights from 300 to 550 GSM, covering midweight to heavyweight fleece. Final fabric composition and weight are confirmed for your project.",
+      },
+      {
+        q: "Do you make private label hoodies?",
+        a: "Yes. We can add your woven labels, neck labels, custom drawstrings and trims, and private-label packaging.",
+      },
+      {
+        q: "Can I customize the fabric, colors and branding?",
+        a: "Yes. You can choose custom colors and fabric options, and add embroidery or printed artwork to your design.",
+      },
+      {
+        q: "How do I get a quote for custom hoodies?",
+        a: "Use the Request A Quote button, add the styles you want, and share your artwork, quantities and size requirements. We aim to reply within 1 working day.",
+      },
+      {
+        q: "Which hoodie styles can you manufacture?",
+        a: "Pullover and zip-up hoodies, crewneck and fleece sweatshirts, and cropped or oversized fits, built to your design and specifications.",
+      },
     ],
   },
   {
@@ -208,11 +309,11 @@ export const products: ProductInfo[] = [
       "Custom collar, cuff, and pocket details",
     ],
     customization: [
-    "Leather type and color selection",
-    "Custom lining and trim options",
-    "Embroidery, patches, and branding details",
-    "Zippers, buttons, and hardware choices",
-    "Private-label packaging and presentation",
+      "Leather type and color selection",
+      "Custom lining and trim options",
+      "Embroidery, patches, and branding details",
+      "Zippers, buttons, and hardware choices",
+      "Private-label packaging and presentation",
     ],
     considerations: [
       "Leather quality and sourcing",

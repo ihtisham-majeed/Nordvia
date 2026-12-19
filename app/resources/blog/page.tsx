@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getAllPosts } from "@/lib/blog";
 import { buildMetadata } from "@/lib/seo"; // adjust path if your helper lives elsewhere
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata = buildMetadata({
   title: "Apparel Manufacturing Blog | NORDVIA EXPORTS",
@@ -15,6 +16,7 @@ export default function BlogPage() {
 
   return (
     <main className="min-h-screen bg-[#f5f5f3] text-[#111]">
+      <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Resources", path: "/resources" }, { name: "Blog", path: "/resources/blog"}]} />
       {/* Hero */}
       <section className="bg-[#090909] px-6 py-24 text-white md:px-12 md:py-32">
         <div className="mx-auto max-w-7xl">

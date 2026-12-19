@@ -2,6 +2,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -81,10 +82,10 @@ export default function FAQ() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".faq-intro",
-        { y: 35, autoAlpha: 0 },
+        { y: 35,  },
         {
           y: 0,
-          autoAlpha: 1,
+
           duration: 0.9,
           stagger: 0.15,
           ease: "power3.out",
@@ -98,10 +99,10 @@ export default function FAQ() {
 
       gsap.fromTo(
         ".faq-item",
-        { y: 25, autoAlpha: 0 },
+        { y: 25,  },
         {
           y: 0,
-          autoAlpha: 1,
+
           duration: 0.7,
           stagger: 0.09,
           ease: "power3.out",
@@ -171,6 +172,16 @@ export default function FAQ() {
           {/* Left information panel */}
           <div className="faq-intro flex flex-col justify-between">
             <div className="border border-white/10 bg-white/2.5 p-7 sm:p-9">
+              <div className="relative mb-7 h-36 overflow-hidden border border-white/10 sm:h-44">
+                <Image
+                  src="/products/Individual/hoodies/Oversized_Hoodie.webp"
+                  alt="Custom oversized hoodie concept"
+                  fill
+                  sizes="(max-width: 1023px) 100vw, 30vw"
+                  className="object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              </div>
               <div className="mb-8 flex h-12 w-12 items-center justify-center border border-white/15 text-white">
                 <FaComments size={19} />
               </div>

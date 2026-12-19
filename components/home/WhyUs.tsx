@@ -2,6 +2,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -52,7 +53,7 @@ const reasons = [
 export default function WhyUs() {
   const sectionRef = useRef<HTMLElement>(null);
 
-  
+
 useGSAP(() => {
   const section = sectionRef.current;
   if (!section) return;
@@ -67,11 +68,11 @@ useGSAP(() => {
       intro,
       {
         y: 30,
-        autoAlpha: 0,
+
       },
       {
         y: 0,
-        autoAlpha: 1,
+
         duration: 0.9,
         stagger: 0.12,
         ease: "power3.out",
@@ -89,11 +90,11 @@ useGSAP(() => {
         cards,
         {
           y: 35,
-          autoAlpha: 0,
+
         },
         {
           y: 0,
-          autoAlpha: 1,
+
           duration: 0.8,
           stagger: 0.12,
           ease: "power3.out",
@@ -158,10 +159,24 @@ useGSAP(() => {
               href="/request-a-quote"
               className="group mt-6 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:text-white/60"
             >
-              Let's Discuss Your Project
+              Let&apos;s Discuss Your Project
               <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
+        </div>
+
+        <div className="why-intro relative mb-5 h-52 overflow-hidden border border-white/10 sm:h-64 lg:h-72">
+          <Image
+            src="/capabilities/custom-development.webp"
+            alt="Custom apparel development and garment detail options"
+            fill
+            sizes="(max-width: 1023px) 100vw, 90vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/20 to-transparent" />
+          <p className="absolute bottom-5 left-5 max-w-sm text-lg font-medium tracking-tight text-white sm:bottom-7 sm:left-7 sm:text-2xl">
+            Thoughtful development, from first brief to finished collection.
+          </p>
         </div>
 
         {/* BENEFIT CARDS */}

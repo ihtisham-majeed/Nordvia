@@ -73,7 +73,7 @@ export default function ProductShowcase() {
           trigger: sectionRef.current,
           start: "top 85%",
         },
-        opacity: 0,
+
         y: 40,
         duration: 0.8,
         stagger: 0.15,

@@ -5,6 +5,7 @@ import { manufacturingServices } from "@/components/manufacturing/serviceData";
 import { industries } from "@/components/industries/industryData";
 import { resourcePages } from "@/components/resources/resourceData";
 import { absoluteUrl } from "@/lib/site";
+import { getAllPosts } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
@@ -32,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const resourceRoutePages = resourcePages.map(
     (resource) => `/resources/${resource.slug}`
   ).filter((path) => path !== "/resources/blog");
+  const blogPages = getAllPosts().map((post) => `/resources/blog/${post.slug}`);
 
   const allPages = [
     ...staticPages,
@@ -39,10 +41,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...servicePages,
     ...industryPages,
     ...resourceRoutePages,
+    "/resources/blog",
+    ...blogPages,
   ];
 
-  return allPages.map((path) => ({
+  return [...new Set(allPages)].map((path) => ({
     url: absoluteUrl(path),
+    lastModified: new Date(path.startsWith("/resources/blog/") ? (getAllPosts().find((post) => `/resources/blog/${post.slug}` === path)?.updatedAt ?? getAllPosts().find((post) => `/resources/blog/${post.slug}` === path)?.publishedAt ?? "2026-12-19") : "2026-12-19"),
     changeFrequency: "monthly",
     priority:
       path === ""

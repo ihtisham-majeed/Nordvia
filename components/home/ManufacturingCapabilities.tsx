@@ -84,7 +84,7 @@ export default function ManufacturingCapabilities() {
 
       gsap.fromTo(
         intro,
-        { y: 35, opacity: 0 },
+        { y: 35,  },
         {
           y: 0,
           opacity: 1,
@@ -101,7 +101,7 @@ export default function ManufacturingCapabilities() {
 
       gsap.fromTo(
         cards,
-        { y: 45, opacity: 0 },
+        { y: 45,  },
         {
           y: 0,
           opacity: 1,
@@ -119,7 +119,7 @@ export default function ManufacturingCapabilities() {
       if (footer) {
         gsap.fromTo(
           footer,
-          { y: 25, opacity: 0 },
+          { y: 25,  },
           {
             y: 0,
             opacity: 1,
@@ -262,7 +262,7 @@ export default function ManufacturingCapabilities() {
             </p>
 
             <p className="mt-1 text-xs leading-6 text-[#171717]/60 sm:text-sm">
-              Tell us your requirements and let's explore the possibilities.
+              Tell us your requirements and let&apos;s explore the possibilities.
             </p>
           </div>
 

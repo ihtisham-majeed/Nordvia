@@ -9,6 +9,7 @@ import {
   type FormEvent,
 } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -716,6 +717,16 @@ export default function RequestQuote({
             <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.2em] text-neutral-400">
               NORDVIA EXPORTS / SIALKOT, PAKISTAN
             </p>
+
+            <div className="relative mb-6 h-48 overflow-hidden border border-white/10 sm:h-56">
+              <Image
+                src="/image/hoodie_1.webp"
+                alt="Custom hoodie concept for a new apparel collection"
+                fill
+                sizes="(max-width: 1023px) 100vw, 30vw"
+                className="object-contain object-center"
+              />
+            </div>
 
             <h3 className="max-w-sm text-2xl font-medium leading-tight tracking-tight sm:text-3xl">
               Your idea.

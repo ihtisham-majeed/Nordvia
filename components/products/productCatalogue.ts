@@ -1,4 +1,3 @@
-
 export type ProductStyle = {
   id: string;
   code: string;
@@ -60,13 +59,6 @@ const catalogue: Record<string, CatalogueStyle[]> = {
       name: "Crewneck Sweatshirt",
       description: "A clean crewneck silhouette for everyday and coordinated collections.",
       image: "/products/Individual/hoodies/Crewneck_Sweatshirt.webp",
-    },
-    {
-      id: "fleece-crewneck-sweatshirt",
-      code: "HD-007",
-      name: "Fleece Crewneck Sweatshirt",
-      description: "A soft fleece crewneck sweatshirt for everyday comfort and style.",
-      image: "/products/Individual/hoodies/Fleece_Crewneck_Sweatshirt.webp",
     },
   ],
 

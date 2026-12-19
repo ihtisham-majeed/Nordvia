@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRef, useState } from "react";
@@ -26,9 +25,22 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
 }
 
+// SEO fields (seoH1, moq, specs, process, faqs) now live on ProductInfo.
 type Props = {
   product: ProductInfo;
 };
+
+const RELATED_LINKS = [
+  { href: "/services/private-label", label: "Private label manufacturing" },
+  {
+    href: "/services/custom-clothing-manufacturing",
+    label: "Custom clothing manufacturing",
+  },
+  { href: "/industries/streetwear-brands", label: "For streetwear brands" },
+  { href: "/industries/sportswear-brands", label: "For sportswear brands" },
+  { href: "/resources/size-guide", label: "Size guide" },
+  { href: "/resources/faq", label: "Full FAQ" },
+];
 
 export default function ProductDetailPage({ product }: Props) {
   const pageRef = useRef<HTMLElement>(null);
@@ -71,10 +83,9 @@ export default function ProductDetailPage({ product }: Props) {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".product-hero-content",
-        { y: 30, autoAlpha: 0 },
+        { y: 30 },
         {
           y: 0,
-          autoAlpha: 1,
           duration: 0.9,
           stagger: 0.12,
           ease: "power3.out",
@@ -86,10 +97,9 @@ export default function ProductDetailPage({ product }: Props) {
         .forEach((element) => {
           gsap.fromTo(
             element,
-            { y: 30, autoAlpha: 0 },
+            { y: 30 },
             {
               y: 0,
-              autoAlpha: 1,
               duration: 0.8,
               ease: "power3.out",
               scrollTrigger: {
@@ -103,10 +113,9 @@ export default function ProductDetailPage({ product }: Props) {
 
       gsap.fromTo(
         ".individual-product-card",
-        { y: 25, autoAlpha: 0 },
+        { y: 25 },
         {
           y: 0,
-          autoAlpha: 1,
           duration: 0.7,
           stagger: 0.08,
           ease: "power3.out",
@@ -146,13 +155,27 @@ export default function ProductDetailPage({ product }: Props) {
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-16 sm:px-8 sm:pb-24 lg:px-16 lg:pb-28">
-          <Link
-            href="/products"
-            className="product-hero-content mb-10 inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/55 transition hover:text-white"
+          {/* Breadcrumb */}
+          <nav
+            aria-label="Breadcrumb"
+            className="product-hero-content mb-10 flex flex-wrap items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/55"
           >
-            <FaArrowLeft />
-            All Products
-          </Link>
+            <Link href="/" className="transition hover:text-white">
+              Home
+            </Link>
+            <span aria-hidden="true">/</span>
+            <Link
+              href="/products"
+              className="inline-flex items-center gap-2 transition hover:text-white"
+            >
+              <FaArrowLeft />
+              All Products
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span className="text-white/80" aria-current="page">
+              {product.name}
+            </span>
+          </nav>
 
           <div className="max-w-4xl">
             <p className="product-hero-content mb-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-white/55 sm:text-[11px]">
@@ -160,8 +183,9 @@ export default function ProductDetailPage({ product }: Props) {
               {product.number} / {product.eyebrow}
             </p>
 
-            <h1 className="product-hero-content text-[clamp(2.8rem,7vw,6.5rem)] font-semibold uppercase leading-[0.96] tracking-[-0.06em]">
-              {product.name}
+            {/* Keyword H1 (falls back to the product name) */}
+            <h1 className="product-hero-content text-[clamp(2.4rem,6vw,5.5rem)] font-semibold uppercase leading-[0.98] tracking-[-0.05em]">
+              {product.seoH1 ?? product.name}
             </h1>
 
             <p className="product-hero-content mt-6 text-[16px] font-medium text-white/75 sm:text-[19px] lg:text-[21px]">
@@ -171,6 +195,13 @@ export default function ProductDetailPage({ product }: Props) {
             <p className="product-hero-content mt-4 max-w-xl text-[14px] leading-7 text-white/55 sm:text-[15px] sm:leading-8">
               {product.description}
             </p>
+
+            {product.moq && (
+              <p className="product-hero-content mt-5 inline-flex items-center gap-3 border border-white/25 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-white">
+                <FaCheck className="text-[10px]" />
+                {product.moq}
+              </p>
+            )}
 
             <div className="product-hero-content mt-9 flex flex-wrap gap-3">
               <Link
@@ -474,11 +505,158 @@ export default function ProductDetailPage({ product }: Props) {
         </div>
       </section>
 
+      {/* ORDER TERMS & SPECS — BLACK (renders only when product.specs exists) */}
+      {product.specs && product.specs.length > 0 && (
+        <section
+          id="order-terms"
+          className="border-y border-white/10 bg-[#090909] px-5 py-20 text-white sm:px-8 sm:py-28 lg:px-16"
+        >
+          <div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+            <div className="product-reveal">
+              <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/60">
+                06 / Order Terms
+              </p>
+
+              <h2 className="text-[clamp(2.4rem,5vw,3.8rem)] font-semibold uppercase leading-[1.02] tracking-[-0.055em]">
+                Specs &amp;
+                <br />
+                <span className="text-white/60">order terms.</span>
+              </h2>
+            </div>
+
+            <dl className="product-reveal">
+              {product.specs.map((row) => (
+                <div
+                  key={row.label}
+                  className="grid gap-2 border-b border-white/10 py-5 sm:grid-cols-[0.45fr_1fr] sm:gap-8"
+                >
+                  <dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/55">
+                    {row.label}
+                  </dt>
+                  <dd className="text-[14px] leading-7 text-white/80">
+                    {row.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
+
+      {/* PROCESS — WHITE (renders only when product.process exists) */}
+      {product.process && product.process.length > 0 && (
+        <section
+          id="process"
+          className="bg-white px-5 py-20 text-[#111111] sm:px-8 sm:py-28 lg:px-16"
+        >
+          <div className="mx-auto max-w-[1440px]">
+            <div className="product-reveal mb-12 max-w-2xl">
+              <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.24em] text-black/70">
+                07 / How It Works
+              </p>
+
+              <h2 className="text-[clamp(2.4rem,5vw,4.2rem)] font-semibold uppercase leading-[1.02] tracking-[-0.055em]">
+                From brief to
+                <br />
+                <span className="text-black/70">shipment.</span>
+              </h2>
+            </div>
+
+            <ol className="grid gap-px bg-black/10 sm:grid-cols-2 lg:grid-cols-4">
+              {product.process.map((step, index) => (
+                <li
+                  key={step.title}
+                  className="product-reveal min-h-[170px] bg-white p-6 sm:p-8"
+                >
+                  <span className="text-[10px] tracking-[0.18em] text-black/70">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-3 text-[15px] font-semibold uppercase tracking-[-0.02em]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 text-[13px] leading-7 text-black/70">
+                    {step.text}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
+      {/* FAQ — BLACK (renders only when product.faqs exists) */}
+      {product.faqs && product.faqs.length > 0 && (
+        <section
+          id="faq"
+          className="border-y border-white/10 bg-[#101010] px-5 py-20 text-white sm:px-8 sm:py-28 lg:px-16"
+        >
+          <div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+            <div className="product-reveal">
+              <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/60">
+                08 / FAQ
+              </p>
+
+              <h2 className="text-[clamp(2.4rem,5vw,3.8rem)] font-semibold uppercase leading-[1.02] tracking-[-0.055em]">
+                Buyer
+                <br />
+                <span className="text-white/60">questions.</span>
+              </h2>
+            </div>
+
+            {/* Native <details>: content stays in the HTML for crawlers */}
+            <div className="product-reveal">
+              {product.faqs.map((item) => (
+                <details
+                  key={item.q}
+                  className="group border-b border-white/10 py-6"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[15px] font-semibold">
+                    <h3 className="text-[15px] font-semibold">{item.q}</h3>
+                    <span
+                      aria-hidden="true"
+                      className="text-xl text-white/60 transition-transform group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-4 max-w-2xl text-[14px] leading-7 text-white/65">
+                    {item.a}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* RELATED LINKS — WHITE (internal linking) */}
+      <section className="bg-white px-5 py-16 text-[#111111] sm:px-8 sm:py-20 lg:px-16">
+        <div className="mx-auto max-w-[1440px]">
+          <h2 className="product-reveal text-[11px] font-semibold uppercase tracking-[0.22em] text-black/70">
+            Related services &amp; resources
+          </h2>
+
+          <ul className="product-reveal mt-8 grid gap-px bg-black/10 sm:grid-cols-2 lg:grid-cols-3">
+            {RELATED_LINKS.map((link) => (
+              <li key={link.href} className="bg-white">
+                <Link
+                  href={link.href}
+                  className="group flex items-center justify-between gap-4 p-6 text-[13px] font-semibold uppercase tracking-[0.08em] transition hover:bg-black/[0.03]"
+                >
+                  {link.label}
+                  <FaArrowRight className="text-[11px] text-black/50 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* CTA — BLACK */}
       <section className="bg-[#090909] px-5 py-24 text-white sm:px-8 sm:py-32 lg:px-16">
         <div className="product-reveal mx-auto max-w-4xl text-center">
           <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/60">
-            Let's Discuss Your Product
+            Let&apos;s Discuss Your Product
           </p>
 
           <h2 className="text-[clamp(2.5rem,5.5vw,5rem)] font-semibold uppercase leading-[1.02] tracking-[-0.06em]">
@@ -489,7 +667,7 @@ export default function ProductDetailPage({ product }: Props) {
 
           <p className="mx-auto mt-7 max-w-xl text-[14px] leading-8 text-white/55 sm:text-[15px]">
             Share your requirements, reference images or product
-            specifications. Let's discuss your next collection.
+            specifications. Let&apos;s discuss your next collection.
           </p>
 
           <Link

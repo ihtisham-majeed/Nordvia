@@ -64,11 +64,11 @@ export default function ShippingPartners() {
       gsap.fromTo(
         ".shipping-reveal",
         {
-          autoAlpha: 0,
+
           y: 35,
         },
         {
-          autoAlpha: 1,
+
           y: 0,
           duration: 0.85,
           stagger: 0.12,

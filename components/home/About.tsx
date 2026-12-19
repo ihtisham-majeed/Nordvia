@@ -23,7 +23,7 @@ export default function About() {
           trigger: sectionRef.current,
           start: "top 80%",
         },
-        opacity: 0,
+
         y: 40,
         duration: 0.9,
         ease: "power3.out",
